@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Honda CR-V e:HEV RS 2024 | BKGENESIS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #A70000;
+      --primary-dark: #8f0000;
+      --dark: #0f0f0f;
+      --gray: #f8f9fa;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --text-light: #6b7280;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fafafa; color:var(--text); line-height:1.6; }
+    a { text-decoration:none; color:inherit; }
+
+    /* HEADER FIXED */
+    header {
+      position:fixed; top:0; left:0; width:100%; background:var(--dark); color:white; z-index:1000;
+      box-shadow:0 4px 20px rgba(0,0,0,0.3); height:90px;
+    }
+    .header-top {
+      max-width:1480px; margin:0 auto; padding:0 20px; height:100%; display:flex;
+      justify-content:space-between; align-items:center;
+    }
+    .logo { font-size:36px; font-weight:900; letter-spacing:-1px; }
+    nav ul { display:flex; gap:30px; list-style:none; }
+    nav a { color:white; font-weight:600; font-size:15px; transition:0.3s; }
+    nav a:hover { color:var(--primary); }
+    .login-btn {
+      background:var(--primary); color:white; padding:10px 24px; border-radius:50px;
+      font-weight:700; font-size:14px; transition:0.3s;
+    }
+    .login-btn:hover { background:var(--primary-dark); }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width:1380px; margin:0 auto; padding:110px 20px 100px;
+    }
+    .breadcrumb {
+      font-size:14px; color:var(--text-light); margin-bottom:18px;
+    }
+    .breadcrumb a { color:var(--text-light); }
+    .breadcrumb span { color:var(--primary); font-weight:600; }
+
+    .detail-grid {
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:30px;
+      align-items:start;
+    }
+
+    .gallery .main-img {
+      width:100%; height:auto; max-height:78vh; object-fit:contain; background:#000;
+      border-radius:18px; box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    }
+    .thumb-list {
+      display:flex; gap:10px; margin-top:16px; overflow-x:auto; padding:8px 0;
+    }
+    .thumb-list img {
+      width:120px; height:80px; flex-shrink:0; object-fit:cover; border-radius:10px;
+      cursor:pointer; opacity:0.7; transition:0.3s; border:3px solid transparent;
+    }
+    .thumb-list img:hover, .thumb-list img.active { opacity:1; border-color:var(--primary); }
+
+    .info-box {
+      background:white; border-radius:18px; padding:32px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.1); position:sticky; top:105px;
+    }
+    .car-title { font-size:32px; font-weight:900; margin-bottom:8px; color:var(--dark); }
+    .car-subtitle { font-size:16px; color:var(--primary); font-weight:600; margin-bottom:24px; }
+    .price-big { font-size:42px; font-weight:900; color:var(--primary); margin:20px 0 8px; }
+    .old-price { font-size:18px; color:#9ca3af; text-decoration:line-through; }
+
+    .spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:28px 0; }
+    .spec-item { background:#f8f9fa; padding:14px; border-radius:12px; text-align:center; }
+    .spec-label { font-size:13px; color:var(--text-light); }
+    .spec-value { font-size:17px; font-weight:700; margin-top:4px; }
+
+    .features-list { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0; }
+    .feature-tag { background:#e9ecef; padding:8px 16px; border-radius:30px; font-size:13px; font-weight:600; }
+
+    .btn-group { display:flex; flex-direction:column; gap:14px; margin-top:32px; }
+    .btn-primary, .btn-secondary {
+      padding:16px; border-radius:14px; font-size:17px; font-weight:700;
+      cursor:pointer; transition:0.3s; text-align:center;
+    }
+    .btn-primary {
+      background:var(--primary); color:white; border:none;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .btn-primary:hover { background:var(--primary-dark); transform:translateY(-2px); }
+    .btn-secondary {
+      background:transparent; color:var(--primary); border:2px solid var(--primary);
+    }
+    .btn-secondary:hover { background:var(--primary); color:white; }
+
+    .contact-info {
+      margin-top:32px; padding-top:24px; border-top:1px solid #eee;
+      text-align:center; font-size:14px; color:var(--text-light);
+    }
+    .hotline { font-size:24px; font-weight:900; color:var(--primary); margin:8px 0; }
+
+    /* NÚT CHAT CỐ ĐỊNH GÓC PHẢI DƯỚI */
+    .floating-chat {
+      position:fixed; right:20px; bottom:20px; z-index:999;
+      display:flex; flex-direction:column; gap:15px;
+    }
+    .floating-chat a {
+      width:56px; height:56px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+      transition:0.3s; transform:scale(1);
+    }
+    .floating-chat a:hover { transform:scale(1.15); }
+    .floating-chat .zalo { background:#00d4aa; }
+    .floating-chat .messenger { background:#0084ff; }
+    .floating-chat .whatsapp { background:#25d366; }
+
+    /* FOOTER */
+    footer {
+      background:var(--dark); color:white; padding:80px 20px 30px; margin-top:100px;
+    }
+    .footer-grid {
+      max-width:1380px; margin:0 auto; display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:40px;
+    }
+    .footer-col h3 {
+      font-size:20px; font-weight:800; margin-bottom:24px; color:var(--primary);
+    }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:12px; }
+    .footer-col ul li a { color:#e2e8f0; transition:0.3s; }
+    .footer-col ul li a:hover { color:var(--primary); padding-left:4px; }
+    .social-icons {
+      margin-top:20px; display:flex; gap:16px;
+    }
+    .social-icons a {
+      width:44px; height:44px; background:rgba(255,255,255,0.1);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:20px; transition:0.3s;
+    }
+    .social-icons a:hover { background:var(--primary); transform:translateY(-4px); }
+    .copyright {
+      max-width:1380px; margin:50px auto 0; padding-top:30px;
+      border-top:1px solid rgba(255,255,255,0.1);
+      text-align:center; color:#94a3b8; font-size:14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .detail-grid { grid-template-columns:1fr; }
+      .info-box { position:static; }
+    }
+    @media (max-width: 640px) {
+      .logo { font-size:28px; }
+      nav { display:none; }
+      .container { padding:100px 16px 80px; }
+      .car-title { font-size:26px; }
+      .price-big { font-size:34px; }
+      .floating-chat { right:15px; bottom:15px; gap:12px; }
+      .floating-chat a { width:50px; height:50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="logo">BKGENESIS</div>
+      <nav>
+        <ul>
+          <li><a href="#">Mua xe</a></li>
+          <li><a href="#">Bán xe</a></li>
+          <li><a href="#">Dịch vụ</a></li>
+          <li><a href="#">Tin tức</a></li>
+          <li><a href="#">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <a href="#" class="login-btn">Đăng nhập</a>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHI TIẾT XE -->
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="#">Trang chủ</a> → <a href="#">Mua xe</a> → <a href="#">Honda</a> → <span>Honda CR-V e:HEV RS 2024</span>
+    </div>
+
+    <div class="detail-grid">
+      <div class="gallery">
+        <img src="images/crv 2.4.jpg" alt="Honda CR-V e:HEV RS 2024" class="main-img">
+        <div class="thumb-list">
+          <img src="images/honda-crv-1.1.jpg" alt="thumb" class="active">
+          <img src="images/honda-crv-hybrid-mau-trang-2.jpg" alt="thumb">
+          <img src="images/honda-crv-hybrid-mau-trang-3.jpg" alt="thumb">
+          <img src="images/honda-crv-hybrid-mau-trang-4.jpg" alt="thumb">
+          <img src="images/honda-crv-hybrid-mau-trang-5.jpg" alt="thumb">
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h1 class="car-title">Honda CR-V e:HEV RS 2024</h1>
+        <div class="car-subtitle">Bản cao cấp nhất • Hybrid • Nhập khẩu Thái Lan</div>
+        <div class="price-big">1.369.000.000 ₫</div>
+        <span class="old-price">1.399.000.000 ₫</span>
+
+        <div class="spec-grid">
+          <div class="spec-item"><div class="spec-label">Động cơ</div><div class="spec-value">2.0L Hybrid</div></div>
+          <div class="spec-item"><div class="spec-label">Công suất</div><div class="spec-value">204 HP</div></div>
+          <div class="spec-item"><div class="spec-label">Hộp số</div><div class="spec-value">e-CVT</div></div>
+          <div class="spec-item"><div class="spec-label">Tiêu hao</div><div class="spec-value">~5.5L/100km</div></div>
+        </div>
+
+        <div class="features-list">
+          <span class="feature-tag">Honda SENSING</span>
+          <span class="feature-tag">Camera 360°</span>
+          <span class="feature-tag">Cửa sổ trời</span>
+          <span class="feature-tag">Sạc không dây</span>
+          <span class="feature-tag">Ghế da cao cấp</span>
+          <span class="feature-tag">Cốp điện</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-primary"><i class="fas fa-phone-alt"></i> GỌI NGAY 0909 888 999</button>
+          <button class="btn-primary"><i class="fab fa-zalo"></i> Chat Zalo nhận ưu đãi</button>
+          <button class="btn-secondary"><i class="fas fa-calendar-check"></i> Đặt lịch lái thử</button>
+        </div>
+
+        <div class="contact-info">
+          <div>Ưu đãi tháng 11/2025:</div>
+          <div style="color:var(--primary);font-weight:700;margin:8px 0;">
+            Giảm ngay 30 triệu + Tặng 50 triệu phụ kiện chính hãng
+          </div>
+          <div class="hotline">Hotline: 0909 888 999</div>
+          <div>BKGENESIS - Quận 7, TP.HCM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NÚT CHAT CỐ ĐỊNH -->
+  <div class="floating-chat">
+    <a href="https://zalo.me/01010101" target="_blank" style="width:56px; height:56px; background:#3B82F6; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 20px rgba(59,130,246,0.4);">
+      <i class="fab fa-facebook-messenger fa-2x" style="color:white;"></i>
+    </a>
+   
+    <a href="https://wa.me/84909888999" target="_blank" class="whatsapp" title="WhatsApp">
+      <i class="fab fa-whatsapp fa-2x" style="color:white;"></i>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Mua xe</h3>
+        <ul>
+          <li><a href="#">Ưu đãi mới nhất</a></li>
+          <li><a href="#">Cấu hình xe</a></li>
+          <li><a href="#">Xe đã qua sử dụng</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Các hãng xe</h3>
+        <ul>
+          <li><a href="#">Toyota</a></li>
+          <li><a href="#">Honda</a></li>
+          <li><a href="#">Mazda</a></li>
+          <li><a href="#">Mercedes</a></li>
+          <li><a href="#">VinFast</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Tư vấn mua xe</h3>
+        <ul>
+          <li><a href="#">Yêu cầu tư vấn</a></li>
+          <li><a href="#">Đăng ký lái thử</a></li>
+          <li><a href="#">Tìm đại lý gần nhất</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Liên hệ</h3>
+        <div class="contact-info">
+          <p>Hotline: <strong>+84 28 7300 4183</strong></p>
+          <p>Email: info@bkgenesis.vn</p>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 BKGENESIS. Tất cả quyền được bảo lưu.
+    </div>
+  </footer>
+
+</body>
+</html>

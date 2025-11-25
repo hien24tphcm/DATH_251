@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BKGENESIS - Salon Ô tô Cao cấp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #A70000;
+      --primary-dark: #8f0000;
+      --dark: #0f0f0f;
+      --gray: #f1f3f5;
+      --border: #e5e7eb;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fafafa; color:#1f2937; line-height:1.6; padding-top: 90px; }
+    a { text-decoration:none; color:inherit; }
+
+    /* ==================== HEADER FIXED ĐEN SANG ================= */
+    header {
+      position:fixed;
+      top:0; left:0; width:100%;
+      background:var(--dark);
+      color:white;
+      z-index:1000;
+      box-shadow:0 4px 20px rgba(0,0,0,0.3);
+    }
+    .header-top {
+      max-width:1480px;
+      margin:0 auto;
+      padding:0 30px;
+      height:90px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .logo {
+      font-size:34px;
+      font-weight:900;
+      color: white !important;
+      letter-spacing:-1px;
+    }
+    nav ul {
+      display:flex;
+      gap:40px;
+      list-style:none;
+    }
+    nav a {
+      color:white;
+      font-weight:600;
+      font-size:16px;
+      transition:0.3s;
+    }
+    nav a:hover { color:var(--primary); }
+    .login-btn {
+      background:var(--primary);
+      color:white;
+      padding:12px 28px;
+      border-radius:50px;
+      font-weight:700;
+      transition:0.3s;
+    }
+    .login-btn:hover { background:var(--primary-dark); transform:translateY(-2px); }
+
+    /* ================= THANH LOGO CÁC HÃNG XE ================= */
+    .brand-banner {
+      padding:70px 5% 60px;
+      background:white;
+      border-bottom:1px solid #eee;
+      text-align:center;
+    }
+    .brand-banner h3 {
+      font-size:2.2rem;
+      font-weight:800;
+      color:#111;
+      margin-bottom:40px;
+    }
+    .brand-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+      gap:30px;
+      max-width:1600px;
+      margin:0 auto;
+      align-items:center;
+      justify-items:center;
+    }
+    .brand-grid img {
+      max-height:62px;
+      filter:grayscale(100%) opacity(0.65);
+      transition:all .4s ease;
+    }
+    .brand-grid img:hover {
+      filter:grayscale(0%) opacity(1);
+      transform:scale(1.18);
+    }
+
+    /* ================= NỘI DUNG CHÍNH ================= */
+    .container {
+      max-width:1480px;
+      margin:0 auto;
+      padding:40px 20px 100px;
+    }
+    .breadcrumb {
+      font-size:15px;
+      color:#6b7280;
+      margin-bottom:30px;
+    }
+    .breadcrumb a { color:#6b7280; }
+    .breadcrumb span { color:var(--primary); font-weight:600; }
+
+    .main-grid {
+      display:grid;
+      grid-template-columns:360px 1fr;
+      gap:40px;
+    }
+
+    /* FILTER */
+    .filter-box {
+      background:white;
+      border-radius:20px;
+      padding:32px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      position:sticky;
+      top:110px;
+      height:fit-content;
+    }
+    .filter-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-bottom:16px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:28px;
+    }
+    .filter-header h2 { font-size:22px; font-weight:700; }
+    .clear-all { color:var(--primary); font-weight:600; font-size:14px; cursor:pointer; }
+
+    .filter-group { margin-bottom:32px; }
+    .filter-group h3 { font-size:16px; font-weight:600; margin-bottom:14px; }
+
+    .tag-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .tag {
+      padding:14px;
+      border:1.5px solid #ddd;
+      border-radius:12px;
+      text-align:center;
+      font-weight:500;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .tag:hover, .tag.active { background:var(--primary); color:white; border-color:var(--primary); }
+
+    .checkbox-list { display:flex; flex-direction:column; gap:14px; }
+    .checkbox-item { display:flex; align-items:center; gap:12px; font-size:15px; cursor:pointer; }
+    .checkbox-item input[type="checkbox"] { width:20px; height:20px; accent-color:var(--primary); }
+
+    .color-list { display:flex; gap:16px; flex-wrap:wrap; }
+    .color { width:48px; height:48px; border-radius:50%; border:3px solid #eee; cursor:pointer; transition:.3s; }
+    .color:hover { transform:translateY(-6px); border-color:var(--primary); }
+
+    .btn-apply {
+      width:100%; padding:18px; background:var(--primary); color:white;
+      font-size:17px; font-weight:700; border:none; border-radius:16px;
+      cursor:pointer; margin-top:20px; transition:.3s;
+    }
+    .btn-apply:hover { background:var(--primary-dark); transform:translateY(-3px); }
+
+    /* DANH SÁCH XE */
+    .top-bar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+    }
+    .result-text { font-size:26px; font-weight:700; color:var(--primary); }
+    .sort-select { padding:12px 20px 12px 16px; border:1.5px solid #ddd; border-radius:12px; }
+
+    .car-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(420px, 1fr));
+      gap:32px;
+    }
+    .car-card {
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:.4s;
+    }
+    .car-card:hover { transform:translateY(-15px); box-shadow:0 25px 50px rgba(0,0,0,0.18); }
+    .car-img-wrapper { height:280px; overflow:hidden; }
+    .car-img-wrapper img { width:100%; height:100%; object-fit:cover; transition:.6s; }
+    .car-card:hover .car-img-wrapper img { transform:scale(1.1); }
+    .car-info { padding:26px; }
+    .car-title { font-size:22px; font-weight:700; margin-bottom:12px; }
+    .car-specs { color:#6b7280; font-size:14px; margin-bottom:16px; }
+    .price-box { background:#f8f9fa; padding:18px; border-radius:14px; text-align:center; margin:20px 0; }
+    .price { font-size:28px; font-weight:900; color:var(--primary); }
+    .features { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+    .feature { background:#e9ecef; padding:8px 16px; border-radius:30px; font-size:13px; font-weight:600; }
+    .btn-detail {
+      width:100%; padding:18px; background:var(--primary); color:white;
+      font-size:18px; font-weight:700; border:none; border-radius:14px;
+      cursor:pointer; transition:.3s;
+    }
+    .btn-detail:hover { background:var(--primary-dark); }
+
+    .pagination {
+      display:flex; justify-content:center; gap:12px; margin-top:70px;
+    }
+    .page-btn {
+      width:50px; height:50px; border-radius:50%;
+      background:#f1f3f5; display:flex; align-items:center; justify-content:center;
+      font-weight:600; cursor:pointer; transition:.3s;
+    }
+    .page-btn:hover, .page-btn.active { background:var(--primary); color:white; }
+
+    @media (max-width:992px) {
+      .main-grid { grid-template-columns:1fr; }
+      .filter-box { position:static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="logo">BKGENESIS</a></div>
+      <nav>
+        <ul>
+          <li><a href="#">Mua xe</a></li>
+          <li><a href="#">Bán xe</a></li>
+          <li><a href="#">Dịch vụ</a></li>
+          <li><a href="#">Tin tức</a></li>
+          <li><a href="#">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <a href="#" class="login-btn">Đăng nhập</a>
+    </div>
+  </header>
+
+  <!-- THANH LOGO CÁC HÃNG XE -->
+  <section class="brand-banner">
+    <h3>CÁC HÃNG XE NỔI BẬT</h3>
+    <div class="brand-grid">
+      <img src="images/toyota.jpg" alt="Toyota">
+      <img src="images/honda.jpg" alt="Honda">
+      <img src="images/mazda.jpg" alt="Mazda">
+      <img src="images/logo mitsubishi.png" alt="Mitsubishi">
+      <img src="images/hyundai logo.jpg" alt="Hyundai">
+      <img src="images/ford.jpg" alt="Ford">
+      <img src="images/vinfast.jpg" alt="VinFast">
+      <img src="images/kia.jpg" alt="KIA">
+      <!-- Thêm hãng khác nếu muốn -->
+    </div>
+  </section>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="#">Trang chủ</a> → <span>Tìm mua xe</span>
+    </div>
+
+    <div class="main-grid">
+
+      <!-- FILTER -->
+      <aside class="filter-box">
+        <div class="filter-header">
+          <h2>Bộ lọc</h2>
+          <span class="clear-all">Xóa tất cả</span>
+        </div>
+
+        <div class="filter-group">
+          <h3>Ngân sách</h3>
+          <div class="tag-list">
+            <div class="tag">Dưới 500tr</div>
+            <div class="tag">500tr - 800tr</div>
+            <div class="tag">800tr - 1.2 tỷ</div>
+            <div class="tag">Trên 1.2 tỷ</div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Hãng xe</h3>
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox"> Toyota (42)</label>
+            <label class="checkbox-item"><input type="checkbox"> Honda (31)</label>
+            <label class="checkbox-item"><input type="checkbox"> Mercedes-Benz (28)</label>
+            <label class="checkbox-item"><input type="checkbox"> BMW (19)</label>
+            <label class="checkbox-item"><input type="checkbox"> VinFast (15)</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Kiểu dáng</h3>
+          <div class="tag-list">
+            <div class="tag">Sedan</div>
+            <div class="tag">SUV / Crossover</div>
+            <div class="tag">MPV</div>
+            <div class="tag">Bán tải</div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Năm sản xuất</h3>
+          <div class="select-custom">Chọn năm</div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Màu sắc</h3>
+          <div class="color-list">
+            <div class="color" style="background:#000"></div>
+            <div class="color" style="background:#fff; border:2px solid #ddd"></div>
+            <div class="color" style="background:#6b7280"></div>
+            <div class="color" style="background:#dc2626"></div>
+            <div class="color" style="background:#2563eb"></div>
+            <div class="color" style="background:#f59e0b"></div>
+          </div>
+        </div>
+
+        <button class="btn-apply">Xem 98 kết quả</button>
+      </aside>
+
+      <!-- DANH SÁCH XE -->
+      <main>
+        <div class="top-bar">
+          <div class="result-text">98 xe đang bán</div>
+          <div class="sort-group">
+            <span>Sắp xếp:</span>
+            <select class="sort-select">
+              <option>Mới nhất</option>
+              <option>Giá thấp → cao</option>
+              <option>Giá cao → thấp</option>
+              <option>Năm mới nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="car-grid">
+          <!-- Xe mẫu 1 -->
+          <div class="car-card">
+            <div class="car-img-wrapper">
+              <img src="images/crv 2.4.jpg" alt="Honda CR-V">
+            </div>
+            <div class="car-info">
+              <h3 class="car-title">Honda CR-V HEV RS 2024</h3>
+              <div class="car-specs">204 HP • Hybrid • Tự động</div>
+              <div class="price-box">
+                <div class="price">1.369.000.000 ₫</div>
+              </div>
+              <div class="features">
+                <span class="feature">12.000 km</span>
+                <span class="feature">Camera 360°</span>
+                <span class="feature">Cửa sổ trời</span>
+                <span class="feature">Ghế da</span>
+              </div>
+              <button class="btn-detail">Xem chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Xe mẫu 2 -->
+          <div class="car-card">
+            <div class="car-img-wrapper">
+              <img src="images/camry.jpeg" alt="Toyota Camry">
+            </div>
+            <div class="car-info">
+              <h3 class="car-title">Toyota Camry 2.5Q 2023</h3>
+              <div class="car-specs">207 HP • Xăng • Tự động</div>
+              <div class="price-box">
+                <div class="price">1.150.000.000 ₫</div>
+              </div>
+              <div class="features">
+                <span class="feature">28.000 km</span>
+                <span class="feature">HUD</span>
+                <span class="feature">Cửa sổ trời</span>
+              </div>
+              <button class="btn-detail">Xem chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Xe mẫu 3 -->
+          <div class="car-card">
+            <div class="car-img-wrapper">
+              <img src="images/corolla cross.avif" alt="Corolla Cross">
+            </div>
+            <div class="car-info">
+              <h3 class="car-title">Toyota Corolla Cross V 2023</h3>
+              <div class="car-specs">138 HP • Xăng • Tự động</div>
+              <div class="price-box">
+                <div class="price">739.000.000 ₫</div>
+              </div>
+              <div class="features">
+                <span class="feature">28.000 km</span>
+                <span class="feature">Cửa sổ trời</span>
+              </div>
+              <button class="btn-detail">Xem chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Xe mẫu 4 -->
+          <div class="car-card">
+            <div class="car-img-wrapper">
+              <img src="images/forturner.jpg" alt="Fortuner">
+            </div>
+            <div class="car-info">
+              <h3 class="car-title">Toyota Fortuner Legender 2.8AT 4X4 2022</h3>
+              <div class="car-specs">201 HP • Dầu • Tự động</div>
+              <div class="price-box">
+                <div class="price">1.069.000.000 ₫</div>
+              </div>
+              <div class="features">
+                <span class="feature">58.000 km</span>
+                <span class="feature">Cửa sổ trời</span>
+              </div>
+              <button class="btn-detail">Xem chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Thêm thoải mái các xe khác -->
+        </div>
+
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn">4</div>
+          <div class="page-btn">5</div>
+          <div class="page-btn">></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
